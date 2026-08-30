@@ -1,0 +1,53 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Code Review Report - test_sample.py</title>
+        <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background: #f4f6f9; color: #333; }
+            .container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            h1 { color: #2c3e50; border-bottom: 2px solid #eaeaea; padding-bottom: 10px; }
+            h2 { color: #34495e; margin-top: 20px; }
+            .summary { background: #e8f4fd; padding: 15px; border-left: 4px solid #3498db; border-radius: 4px; }
+            ul { padding-left: 20px; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Code Review Report</h1>
+            <p><strong>File:</strong> test_sample.py</p>
+            
+            <h2>Summary</h2>
+            <div class="summary"> overall clean, readable, well-documented Python code with proper docstrings and type annotations. A few minor improvements can be made regarding exception handling specificity, redundant checks, and modernizing type annotations.</div>
+            
+            <h2>Issues Found</h2>
+            
+            <div style="border-left: 4px solid #f39c12; background: #f9f9f9; padding: 12px; margin-bottom: 10px; border-radius: 4px;">
+                <strong><span style="color: #f39c12;">WARNING</span> Line 17</strong>
+                <p style="margin: 5px 0;">`bool` is a subclass of `int` in Python, so `isinstance(True, int)` evaluates to `True`. Passing `True` or `False` will silently succeed. Additionally, raising `ValueError` for invalid input types violates standard Python exception conventions (where `TypeError` should be raised for type mismatches).</p>
+                <div style="font-size: 0.9em; color: #555;"><strong>Suggestion:</strong> Separate type validation from value validation: raise `TypeError` if `type(n) is not int` (or `isinstance(n, bool)`), and `ValueError` if `n < 0`.</div>
+            </div>
+            
+            <div style="border-left: 4px solid #3498db; background: #f9f9f9; padding: 12px; margin-bottom: 10px; border-radius: 4px;">
+                <strong><span style="color: #3498db;">INFO</span> Line 21</strong>
+                <p style="margin: 5px 0;">Mixing legacy `typing.List` and `typing.Optional` with modern Python 3.10+ union syntax (`int | float`).</p>
+                <div style="font-size: 0.9em; color: #555;"><strong>Suggestion:</strong> If targeting Python 3.10+, use built-in collection types and union syntax consistently: `numbers: list[int | float] -> int | float | None`.</div>
+            </div>
+            
+            <div style="border-left: 4px solid #3498db; background: #f9f9f9; padding: 12px; margin-bottom: 10px; border-radius: 4px;">
+                <strong><span style="color: #3498db;">INFO</span> Line 17</strong>
+                <p style="margin: 5px 0;">Redundant manual input validation. Built-in `math.factorial(n)` already raises `TypeError` for non-integers and `ValueError` for negative integers.</p>
+                <div style="font-size: 0.9em; color: #555;"><strong>Suggestion:</strong> Simplify `calculate_factorial` by allowing `math.factorial` to handle validation naturally unless custom exception messages are explicitly required.</div>
+            </div>
+            
+            
+            <h2>Strengths</h2>
+            <ul><li>Clear function names and clean PEP 8 code formatting.</li><li>Comprehensive Google-style docstrings with Args, Returns, and Raises sections.</li><li>Good use of type hints to indicate expected parameter and return types.</li><li>Proper use of `if __name__ == '__main__':` guard for module execution.</li></ul>
+            
+            <h2>General Suggestions</h2>
+            <ul><li>Modernize type annotations using standard collections (`list`, `dict`, `tuple`) instead of importing `List` from `typing` when targeting Python 3.9+.</li><li>Consider adding automated unit tests (e.g., using `pytest` or `unittest`) instead of rely only on `print` statements in the main execution block.</li></ul>
+        </div>
+    </body>
+    </html>
+    

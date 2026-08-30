@@ -1,0 +1,28 @@
+{
+  "issues": [
+    {
+      "line": 18,
+      "severity": "warning",
+      "description": "Combining type checking and value checking into a single ValueError. According to Python conventions, passing an invalid type (non-integer) should raise a TypeError, whereas passing a negative integer should raise a ValueError. Additionally, `isinstance(True, int)` evaluates to True in Python, allowing boolean inputs like `calculate_factorial(True)` to pass validation.",
+      "suggestion": "Separate type checking (`TypeError`) from range checking (`ValueError`), and optionally use `type(n) is not int` if booleans should be excluded."
+    },
+    {
+      "line": 22,
+      "severity": "info",
+      "description": "Inconsistent type hinting style: mixing legacy `typing.List` with modern PEP 604 union syntax (`int | float`).",
+      "suggestion": "For Python 3.9+, use the built-in generic `list[int | float]` instead of importing `List` from `typing`."
+    }
+  ],
+  "summary": "The provided code is clean, well-structured, and includes comprehensive docstrings and type annotations. Minor enhancements can be made to modernize type hints and refine exception handling conventions.",
+  "strengths": [
+    "Clear, Google-style docstrings documenting parameters, return types, and exceptions.",
+    "Good edge case handling, such as handling empty lists in `find_max` and negative inputs in `calculate_factorial`.",
+    "Effective reuse of Python built-in and standard library utilities (`math.factorial`, `max`).",
+    "Proper use of the `if __name__ == '__main__':` block for module execution."
+  ],
+  "suggestions": [
+    "Modernize type annotations across the file using Python 3.9+ built-in generic types (e.g. `list` instead of `typing.List`).",
+    "Distinguish between `TypeError` (for incorrect data types) and `ValueError` (for invalid domain values) in input validation.",
+    "Consider adding unit tests (using `pytest` or `unittest`) to verify edge cases programmatically."
+  ]
+}
